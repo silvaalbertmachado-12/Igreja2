@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>IECVR - Igreja Evangélica Congregacional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f0f4f8;
+      color: #1e293b;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px rgba(0, 30, 60, 0.05);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Cabeçalho configurado para exibir a logo original em tamanho real */
+    .header-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+      border-bottom: 2px solid #e2e8f0;
+      background: #fdfdfd;
+      position: relative;
+    }
+
+    .branding {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Mantém a logo no tamanho original e responsiva */
+    .logo-container {
+      width: 100%;
+      max-width: 500px; /* Alinhamento do tamanho original da imagem */
+      margin: 0 auto;
+    }
+
+    .logo-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Menu dropdown */
+    .menu-dropdown {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+    }
+
+    .dots-btn {
+      background: #f1f5f9;
+      border: none;
+      font-size: 1.6rem;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px;
+      line-height: 1;
+      color: #002c5c;
+      transition: 0.2s;
+    }
+
+    .dots-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      right: 0;
+      top: 45px;
+      background-color: #ffffff;
+      min-width: 220px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 44, 92, 0.12);
+      z-index: 100;
+      display: none;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .dropdown-content.show {
+      display: block;
+    }
+
+    .dropdown-item {
+      padding: 14px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.1s;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item:hover {
+      background: #f8fafc;
+    }
+
+    .logout-item {
+      color: #be123c;
+    }
+
+    .login-panel-mini {
+      padding: 16px;
+    }
+
+    .login-panel-mini input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .login-panel-mini button {
+      width: 100%;
+    }
+
+    /* Conteúdo principal */
+    .main-content {
+      padding: 2.5rem 2rem;
+    }
+
+    /* Grid de posts */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    .post-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 44, 92, 0.05);
+    }
+
+    .post-media {
+      max-height: 220px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .post-media img,
+    .post-media video {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .post-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-type-badge {
+      align-self: flex-start;
+      background: #e0f2fe;
+      font-size: 0.75rem;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #0369a1;
+      margin-bottom: 12px;
+    }
+
+    .post-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .post-text {
+      color: #334155;
+      line-height: 1.5;
+      word-break: break-word;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .post-meta {
+      font-size: 0.75rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-small {
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 30px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: #f1f5f9;
+      transition: background 0.1s;
+    }
+
+    .btn-edit {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-delete {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 50px 20px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: white;
+      max-width: 550px;
+      width: 90%;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 30px 50px rgba(0, 20, 50, 0.2);
+    }
+
+    .modal-card h3 {
+      margin-bottom: 20px;
+      color: #002c5c;
+      font-size: 1.4rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1e293b;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-modal {
+      padding: 10px 22px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 1.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #fafafa;
+    }
+
+    @media (max-width: 650px) {
+      .header-wrapper {
+        padding: 4rem 1rem 2rem 1rem;
+      }
+      .logo-container {
+        max-width: 340px;
+      }
+      .menu-dropdown {
+        top: 1rem;
+        right: 1rem;
+      }
+      .main-content {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+  <div class="header-wrapper">
+    <div class="menu-dropdown" id="menuDropdown">
+      <button class="dots-btn" id="dotsButton">⋮</button>
+      <div class="dropdown-content" id="dropdownContent"></div>
+    </div>
+
+    <div class="branding">
+      <div class="logo-container">
+        <img id="churchLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><defs><style>.s1{fill:none;stroke:%23002c5c;stroke-width:22;stroke-linecap:round;stroke-linejoin:round;}.s2{fill:%23cce6ff;}.s3{fill:%23002c5c;}</style></defs><path class='s1' d='M500,600 C370,470 210,470 70,525 L70,370 C210,315 370,315 500,445 C630,315 790,315 930,370 L930,525 C790,470 630,470 500,600 Z'/><path class='s1' d='M120,395 C240,355 380,360 480,435'/><path class='s1' d='M880,395 C760,355 620,360 520,435'/><path class='s1' d='M170,420 C270,385 390,390 470,450'/><path class='s1' d='M830,420 C730,385 610,390 530,450'/><path class='s2' d='M322,404 L322,234 L500,134 L678,234 L678,424 C590,370 430,370 322,404 Z'/><polygon class='s3' points='345,398 395,330 415,390'/><path class='s3' d='M620,395 C620,360 645,350 660,365 C675,380 675,400 660,400 Z'/><polygon class='s1' points='322,404 322,234 500,134 678,234 678,424'/><circle class='s1' cx='500' cy='225' r='24'/><polygon class='s1' points='450,450 450,315 550,315 550,450'/><polygon class='s1' points='450,315 500,290 550,315'/><rect class='s3' x='468' y='98' width='64' height='42'/><polygon class='s1' points='468,100 500,100 532,100 500,58'/><text x='500' y='495' font-family='system-ui,sans-serif' font-size='28' font-weight='800' fill='%23002c5c' text-anchor='middle' letter-spacing='1.5'>IECCVR</text><circle class='s3' cx='500' cy='600' r='90'/><circle class='s1' cx='500' cy='600' r='90'/><path fill='%23ffffff' d='M515,545 L475,545 L475,580 L515,580 L515,598 L475,598 L475,614 L528,614 L528,632 L475,632 L475,655 L515,655 L515,673 L455,673 L455,527 L515,527 Z'/><rect fill='%23ffffff' x='498' y='545' width='16' height='110'/><path fill='%23ffffff' d='M534,560 C550,575 555,595 555,605 C555,625 545,645 532,655 L544,670 C565,655 575,630 575,605 C575,575 560,550 544,542 Z'/><text x='500' y='775' font-family='system-ui,sans-serif' font-size='82' font-weight='500' fill='%23002c5c' text-anchor='middle' letter-spacing='5'>CONGREGACIONAL</text><text x='500' y='835' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='%23002c5c' text-anchor='middle' letter-spacing='0.5'>IGREJA EVANGÉLICA - Rua Chico Mendes nº 159 — Parque Maíra</text></svg>" alt="Igreja Evangélica Congregacional">
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content" id="mainContent"></div>
+  <footer>🙏 "Examinai as Escrituras" — João 5:39</footer>
+</div>
+
+<script>
+  // ==================== CONFIGURAÇÕES ====================
+  const ADMIN_PASS = "celina12$";
+  const STORAGE_KEY = "icpm_posts";
+
+  const POST_TYPES = [
+    { value: "foto", label: "📷 Foto", hasMedia: true, mediaHint: "URL da imagem (ex: https://...)" },
+    { value: "video", label: "🎥 Vídeo", hasMedia: true, mediaHint: "URL do vídeo (.mp4) ou embed do YouTube" },
+    { value: "artigo", label: "📄 Artigo", hasMedia: false, mediaHint: "" },
+    { value: "mensagem_biblica", label: "✝️ Mensagem Bíblica", hasMedia: false, mediaHint: "" },
+    { value: "sermao", label: "🎙️ Sermão", hasMedia: true, mediaHint: "Áudio MP3 ou link do sermão em vídeo" }
+  ];
+
+  let isAdmin = false;
+  let posts = [];
+  let editingPostId = null;
+
+  let dropdownContentDiv, mainContentDiv, dotsBtn;
+
+  function savePosts() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+  }
+
+  function loadPosts() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      posts = JSON.parse(stored);
+    } else {
+      posts = [
+        { id: "1", type: "mensagem_biblica", title: "Paz na tempestade", content: "Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá. (João 14:27)", mediaUrl: "", createdAt: new Date().toISOString() },
+        { id: "2", type: "foto", title: "Culto de Louvor", content: "Família ICPM reuniida em adoração", mediaUrl: "https://picsum.photos/id/20/500/300", createdAt: new Date().toISOString() },
+        { id: "3", type: "sermao", title: "A fé que vence o mundo", content: "Pregação do Pr. Marcelo sobre 1 João 5:4", mediaUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3", createdAt: new Date().toISOString() }
+      ];
+      savePosts();
+    }
+  }
+
+  function generateId() {
+    return Date.now() + '-' + Math.random().toString(36).substr(2, 8);
+  }
+
+  function addPost(postData) {
+    const newPost = { id: generateId(), ...postData, createdAt: new Date().toISOString() };
+    posts.unshift(newPost);
+    savePosts();
+  }
+
+  function updatePost(id, updatedData) {
+    const index = posts.findIndex(p => p.id === id);
+    if (index !== -1) {
+      posts[index] = { ...posts[index], ...updatedData, updatedAt: new Date().toISOString() };
+      savePosts();
+    }
+  }
+
+  function deletePostById(id) {
+    if (confirm("⚠️ Excluir esta postagem permanentemente?")) {
+      posts = posts.filter(p => p.id !== id);
+      savePosts();
+      if (editingPostId === id) editingPostId = null;
+    }
+  }
+
+  function render() {
+    if (!mainContentDiv) return;
+    renderDropdownMenu();
+    renderPostsList();
+  }
+
+  function renderDropdownMenu() {
+    if (!dropdownContentDiv) return;
+    if (isAdmin) {
+      dropdownContentDiv.innerHTML = `
+        <div class="dropdown-item" id="adminNewPostBtn">➕ Nova publicação</div>
+        <div class="dropdown-item logout-item" id="adminLogoutBtn">🚪 Sair do admin</div>
+      `;
+      document.getElementById("adminNewPostBtn")?.addEventListener("click", () => openPostModal(null));
+      document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
+        isAdmin = false;
+        editingPostId = null;
+        render();
+      });
+    } else {
+      dropdownContentDiv.innerHTML = `
+        <div class="login-panel-mini">
+          <input type="password" id="adminPassInput" placeholder="Senha administrativa" autocomplete="off">
+          <button class="btn-modal" id="loginSubmitBtn" style="background:#002c5c; color: white;">Entrar</button>
+        </div>
+      `;
+      const loginBtn = document.getElementById("loginSubmitBtn");
+      const passInput = document.getElementById("adminPassInput");
+      if (loginBtn) {
+        loginBtn.onclick = () => {
+          if (passInput.value === ADMIN_PASS) {
+            isAdmin = true;
+            editingPostId = null;
+            render();
+          } else {
+            alert("Senha incorreta! Acesso negado.");
+            passInput.value = "";
+          }
+        };
+      }
+    }
+  }
+
+  function openPostModal(existingPost = null) {
+    const isEditing = !!existingPost;
+    const postType = existingPost ? existingPost.type : "mensagem_biblica";
+    const titleVal = existingPost ? existingPost.title : "";
+    const contentVal = existingPost ? existingPost.content : "";
+    const mediaVal = existingPost ? (existingPost.mediaUrl || "") : "";
+
+    const modalDiv = document.createElement("div");
+    modalDiv.className = "modal-overlay";
+    let currentType = postType;
+    const typeOptions = POST_TYPES.map(t => `<option value="${t.value}" ${t.value === currentType ? "selected" : ""}>${t.label}</option>`).join('');
+
+    const renderModalContent = () => {
+      const selectedTypeObj = POST_TYPES.find(t => t.value === currentType);
+      const showMedia = selectedTypeObj?.hasMedia || false;
+      const mediaPlaceholder = selectedTypeObj?.mediaHint || "URL da mídia";
+      return `
+        <div class="modal-card">
+          <h3>${isEditing ? "✏️ Editar publicação" : "✨ Nova publicação"}</h3>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="modalPostType">${typeOptions}</select>
+          </div>
+          <div class="form-group">
+            <label>Título</label>
+            <input id="modalTitle" value="${escapeHtml(titleVal)}" placeholder="Ex: Culto da Família">
+          </div>
+          <div class="form-group">
+            <label>Conteúdo / Mensagem</label>
+            <textarea id="modalContent" placeholder="Escreva o texto, versículo ou descrição...">${escapeHtml(contentVal)}</textarea>
+          </div>
+          <div class="form-group" id="mediaGroupModal" style="display: ${showMedia ? 'block' : 'none'}">
+            <label>Mídia (URL)</label>
+            <input id="modalMedia" value="${escapeHtml(mediaVal)}" placeholder="${mediaPlaceholder}">
+            <small style="color:#64748b;">Imagem, vídeo, áudio ou link externo</small>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-modal" id="modalCancelBtn" style="background:#e2e8f0;">Cancelar</button>
+            <button class="btn-modal" id="modalConfirmBtn" style="background:#002c5c; color:white;">${isEditing ? "Atualizar" : "Publicar"}</button>
+          </div>
+        </div>
+      `;
+    };
+
+    modalDiv.innerHTML = renderModalContent();
+    document.body.appendChild(modalDiv);
+
+    const typeSelect = modalDiv.querySelector("#modalPostType");
+    const mediaGroup = modalDiv.querySelector("#mediaGroupModal");
+    const mediaInput = modalDiv.querySelector("#modalMedia");
+
+    const updateMediaVisibility = () => {
+      const selectedVal = typeSelect.value;
+      const typeObj = POST_TYPES.find(t => t.value === selectedVal);
+      const hasMedia = typeObj?.hasMedia || false;
+      mediaGroup.style.display = hasMedia ? "block" : "none";
+      if (mediaInput && typeObj?.mediaHint) mediaInput.placeholder = typeObj.mediaHint;
+    };
+    typeSelect.addEventListener("change", () => {
+      currentType = typeSelect.value;
+      updateMediaVisibility();
+    });
+    updateMediaVisibility();
+
+    const cancelBtn = modalDiv.querySelector("#modalCancelBtn");
+    const confirmBtn = modalDiv.querySelector("#modalConfirmBtn");
+
+    cancelBtn.onclick = () => modalDiv.remove();
+    confirmBtn.onclick = () => {
+      const newType = typeSelect.value;
+      const newTitle = modalDiv.querySelector("#modalTitle").value.trim();
+      const newContent = modalDiv.querySelector("#modalContent").value.trim();
+      let newMedia = mediaInput ? mediaInput.value.trim() : "";
+      if (!newTitle) { alert("Por favor, insira um título."); return; }
+      if (!newContent) { alert("Por favor, insira o conteúdo/texto."); return; }
+      const typeDef = POST_TYPES.find(t => t.value === newType);
+      if (typeDef?.hasMedia && newMedia === "") {
+        if (!confirm("Você não adicionou nenhuma mídia. Deseja continuar mesmo assim?")) return;
+      }
+
+      const postData = { type: newType, title: newTitle, content: newContent, mediaUrl: newMedia };
+      if (isEditing && existingPost) {
+        updatePost(existingPost.id, postData);
+      } else {
+        addPost(postData);
+      }
+      modalDiv.remove();
+      render();
+    };
+  }
+
+  function renderPostsList() {
+    if (posts.length === 0) {
+      mainContentDiv.innerHTML = `<div class="empty-message">📭 Nenhuma postagem encontrada. ${isAdmin ? 'Clique em ⋮ e "Nova publicação" para começar.' : ''}</div>`;
+      return;
+    }
+
+    let postsHtml = `<div class="posts-grid">`;
+    posts.forEach(post => {
+      const typeLabel = POST_TYPES.find(t => t.value === post.type)?.label || post.type;
+      let mediaHtml = '';
+      if (post.mediaUrl && post.mediaUrl.trim() !== "") {
+        if (post.type === "foto") {
+          mediaHtml = `<div class="post-media"><img src="${escapeHtml(post.mediaUrl)}" alt="imagem" loading="lazy" onerror="this.src='https://placehold.co/600x400?text=Erro+imagem'"></div>`;
+        } else if (post.type === "video") {
+          let videoUrl = post.mediaUrl;
+          let embed = '';
+          if (videoUrl.includes('youtube.com/watch') || videoUrl.includes('youtu.be')) {
+            let videoId = '';
+            if (videoUrl.includes('youtu.be/')) videoId = videoUrl.split('youtu.be/')[1]?.split('?')[0];
+            else if (videoUrl.includes('v=')) videoId = videoUrl.split('v=')[1]?.split('&')[0];
+            if (videoId) embed = `<iframe width="100%" height="200" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+          }
+          if (embed) mediaHtml = `<div class="post-media">${embed}</div>`;
+          else mediaHtml = `<div class="post-media"><video controls style="width:100%; max-height:200px;"><source src="${escapeHtml(videoUrl)}" type="video/mp4">Seu navegador não suporta vídeo.</video></div>`;
+        } else if (post.type === "sermao") {
+          if (post.mediaUrl.includes('.mp3') || post.mediaUrl.includes('audio')) {
+            mediaHtml = `<div class="post-media" style="background:#f1f5f9; padding:16px;"><audio controls style="width:100%"><source src="${escapeHtml(post.mediaUrl)}" type="audio/mpeg"></audio></div>`;
+          } else {
+            mediaHtml = `<div class="post-media"><video controls style="width:100%;"><source src="${escapeHtml(post.mediaUrl)}" type="video/mp4">Sermão</video></div>`;
+          }
+        } else {
+          mediaHtml = `<div class="post-media" style="background:#f8fafc; padding:14px; text-align:center; font-size:0.9rem;">🔗 <a href="${escapeHtml(post.mediaUrl)}" target="_blank" style="color:#0369a1; font-weight:600;">Acessar mídia vinculada</a></div>`;
+        }
+      } else if (post.type === "foto" || post.type === "video") {
+        mediaHtml = `<div class="post-media" style="background:#e2e8f0; padding:16px; text-align:center; color:#64748b; font-size:0.9rem;">⚠️ Mídia não disponível</div>`;
+      }
+
+      let adminActions = '';
+      if (isAdmin) {
+        adminActions = `
+          <div class="admin-actions">
+            <button class="btn-small btn-edit" data-id="${post.id}">✏️ Editar</button>
+            <button class="btn-small btn-delete" data-id="${post.id}">🗑 Excluir</button>
+          </div>
+        `;
+      }
+
+      postsHtml += `
+        <div class="post-card">
+          ${mediaHtml}
+          <div class="post-content">
+            <span class="post-type-badge">${typeLabel}</span>
+            <div class="post-title">${escapeHtml(post.title)}</div>
+            <div class="post-text">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>
+            <div class="post-meta">
+              <span>📅 ${new Date(post.createdAt).toLocaleDateString()}</span>
+            </div>
+            ${adminActions}
+          </div>
+        </div>
+      `;
+    });
+    postsHtml += `</div>`;
+    mainContentDiv.innerHTML = postsHtml;
+
+    if (isAdmin) {
+      document.querySelectorAll(".btn-edit").forEach(btn => {
+        btn.onclick = (e) => {
+          const id = btn.getAttribute("data-id");
+          const postToEdit = posts.find(p => p.id === id);
+          if (postToEdit) openPostModal(postToEdit);
+        };
+      });
+      document.querySelectorAll(".btn-delete").forEach(btn => {
+        btn.onclick = (e) => {
+          const id = btn.getAttribute("data-id");
+          deletePostById(id);
+          render();
+        };
+      });
+    }
+  }
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    mainContentDiv = document.getElementById("mainContent");
+    dropdownContentDiv = document.getElementById("dropdownContent");
+    dotsBtn = document.getElementById("dotsButton");
+
+    loadPosts();
+    render();
+
+    window.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("dropdownContent");
+      if (dropdown && dotsBtn && !dotsBtn.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+
+    if (dotsBtn) {
+      dotsBtn.onclick = (e) => {
+        e.stopPropagation();
+        dropdownContentDiv.classList.toggle("show");
+      };
+    }
+  });
+</script>
+</body>
+</html>
